@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Ram Agencies: Industrial Kitchen Solutions. 10,000 Meals One Kitchen Zero Compromise." />
+  <meta name="theme-color" content="#c46a3a" />
+  <meta property="og:title" content="Ram Agencies: Industrial Kitchen Solutions" />
+  <meta property="og:description" content="10,000 meals. One kitchen. Zero compromise." />
+  <meta property="og:image" content="/hero-bg.jpg" />
+  <meta property="og:type" content="website" />
+  <title>Ram Agencies: Industrial Kitchen Solutions</title>
+
+  <!-- LCP image preload — must appear before stylesheets -->
+  <link rel="preload" as="image" href="/hero-bg.jpg" fetchpriority="high" />
+
+  <!-- Font connections -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Single consolidated font request, non-blocking via media=print swap trick.
+       Removed Plus Jakarta Sans (never used — Geist takes priority).
+       Narrowed Fraunces weight range to 280–400 (actual usage). -->
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,280..400;1,9..144,280..400&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,280..400;1,9..144,280..400&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,280..400;1,9..144,280..400&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet" />
+  </noscript>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

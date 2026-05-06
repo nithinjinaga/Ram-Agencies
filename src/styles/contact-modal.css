@@ -1,0 +1,230 @@
+/* ==========================================================================
+   CONTACT MODAL — colorful-minimalist popup
+   ========================================================================== */
+
+@keyframes cm-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cm-card-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ----- Overlay ----- */
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: cm-overlay-in 220ms var(--ease-out) both;
+}
+
+/* ----- Card ----- */
+.cm-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 40px 36px;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 12px 32px rgba(0,0,0,0.12),
+    0 40px 80px rgba(0,0,0,0.08);
+  animation: cm-card-in 280ms var(--ease-out) both;
+  /* Ember accent strip along the top */
+  border-top: 4px solid var(--ember);
+  overflow: hidden;
+}
+
+/* Warm ember wash behind the top section */
+.cm-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(196, 106, 58, 0.06) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ----- Close button ----- */
+.cm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  color: var(--ash-1);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+  z-index: 1;
+}
+.cm-close:hover {
+  background: var(--ember);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* ----- Eyebrow ----- */
+.cm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ash-2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+
+/* ----- Heading ----- */
+.cm-heading {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-style: italic;
+  font-variation-settings: "opsz" 60, "SOFT" 100;
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+  margin-bottom: 14px;
+}
+
+/* ----- Subtext ----- */
+.cm-sub {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ash-2);
+  line-height: 1.55;
+  margin-bottom: 28px;
+  max-width: 36ch;
+}
+
+/* ----- Email link ----- */
+.cm-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: var(--fw-semibold);
+  color: var(--ember);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  padding: 14px 20px;
+  background: rgba(196, 106, 58, 0.07);
+  border: 1px solid rgba(196, 106, 58, 0.2);
+  border-radius: 10px;
+  width: 100%;
+  transition: background var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
+}
+.cm-email:hover {
+  background: rgba(196, 106, 58, 0.12);
+  border-color: var(--ember);
+  color: var(--ember-deep);
+}
+
+.cm-email-icon {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* ----- Divider ----- */
+.cm-divider {
+  height: 1px;
+  background: var(--ash-line);
+  margin: 20px 0;
+}
+
+/* ----- Location ----- */
+.cm-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ash-1);
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.cm-location:hover {
+  color: var(--bone);
+}
+.cm-location-pin {
+  color: var(--ember);
+  flex-shrink: 0;
+}
+
+/* ----- CTA button ----- */
+.cm-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background: var(--ember);
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  transition: background var(--dur-base) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+  box-shadow: 0 4px 16px rgba(196, 106, 58, 0.3);
+}
+.cm-cta:hover {
+  background: var(--ember-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196, 106, 58, 0.4);
+}
+.cm-cta:active {
+  transform: translateY(0);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 480px) {
+  .cm-card {
+    padding: 32px 24px 28px;
+    border-radius: 14px;
+  }
+  .cm-email {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+}

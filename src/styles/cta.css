@@ -1,0 +1,205 @@
+/* ==========================================================================
+   CTA — "Visit the kitchen": correspondence-style invitation
+   ========================================================================== */
+
+.invite-section {
+  position: relative;
+  padding: var(--space-32) 0 var(--space-40);
+  background: var(--ink-0);
+  border-top: 1px solid var(--ash-line);
+  overflow: hidden;
+}
+
+/* Subtle deep-rust wash on the upper-right corner — atmosphere */
+.invite-section::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -160px;
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.03) 0%, transparent 60%);
+}
+
+.invite-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr);
+  gap: var(--space-20);
+  align-items: start;
+}
+
+/* ----- Meta column (left) ----- */
+.invite-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.invite-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ash-1);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.invite-eyebrow .dot { color: var(--ember); }
+
+.invite-coord {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ash-2);
+}
+
+/* ----- Body column (right) ----- */
+.invite-body {
+  position: relative;
+}
+
+.invite-title {
+  font-family: var(--font-display);
+  font-weight: 280;
+  font-variation-settings: "opsz" 144;
+  font-size: var(--text-display-xl);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  margin-bottom: var(--space-8);
+}
+.invite-title em {
+  font-style: italic;
+  font-weight: 240;
+  color: var(--ember-soft);
+}
+
+.invite-prose {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 360;
+  font-variation-settings: "opsz" 14, "SOFT" 100;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--bone-soft);
+  max-width: 50ch;
+  margin-bottom: var(--space-12);
+}
+
+/* ----- Actions ----- */
+.invite-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-16);
+  padding: 8px;
+  margin-left: -8px;
+}
+
+.invite-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ink-0);
+  background: var(--bone);
+  padding: 18px 28px;
+  border-radius: 0;
+  text-decoration: none;
+  border: 1px solid var(--bone);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 240ms ease,
+    color 240ms ease;
+}
+.invite-primary:hover {
+  background: var(--ember);
+  color: var(--ink-0);
+  border-color: var(--ember);
+}
+.invite-primary svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.invite-primary:hover svg {
+  transform: translateX(4px);
+}
+
+.invite-secondary {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ash-1);
+}
+
+/* ----- Correspondence (dl, magazine-style) ----- */
+.invite-correspondence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--ash-line);
+  max-width: 620px;
+}
+
+.invite-correspondence dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ash-2);
+  margin-bottom: 6px;
+}
+
+.invite-correspondence dd {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-variation-settings: "opsz" 60;
+  font-size: 18px;
+  color: var(--bone);
+  letter-spacing: -0.005em;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .invite-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+  .invite-meta {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 0;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--ash-line);
+  }
+}
+
+@media (max-width: 768px) {
+  .invite-section {
+    padding: var(--space-20) 0 var(--space-24);
+  }
+  .invite-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-6);
+  }
+  .invite-primary {
+    width: 100%;
+    justify-content: space-between;
+    padding: 16px 22px;
+  }
+  .invite-correspondence {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}

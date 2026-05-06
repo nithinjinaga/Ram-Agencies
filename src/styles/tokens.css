@@ -1,0 +1,110 @@
+/* ==========================================================================
+   DESIGN TOKENS — "Atelier Industrial" — Light Edition
+   Warm white ground, rich dark ink, single ember accent.
+   ========================================================================== */
+
+:root {
+  /* ---- Paper grounds (light stack) ---- */
+  --ink-0:        #FFFFFF;            /* Page ground — pure white */
+  --ink-1:        #FFFFFF;            /* Section alternate — pure white */
+  --ink-2:        #f0f0f0;            /* Raised surface */
+  --ink-3:        #e8e8e8;            /* Highest tone */
+
+  /* ---- Bone & ash (text + lines on light) ---- */
+  --bone:         #111111;            /* Primary text — neutral deep dark */
+  --bone-soft:    #222222;            /* Slightly lighter dark */
+  --ash-1:        #525252;            /* Secondary text */
+  --ash-2:        #888888;            /* Tertiary / metadata */
+  --ash-3:        #b0b0b0;            /* Lowest legible text */
+  --ash-line:     rgba(0, 0, 0, 0.08);
+  --ash-line-strong: rgba(0, 0, 0, 0.15);
+
+  /* ---- Ember (single warm accent — surgical use only) ---- */
+  --ember:        #c46a3a;
+  --ember-soft:   #d99372;
+  --ember-deep:   #8a4523;
+  --rust-deep:    #f5ede4;            /* On light: a pale amber wash */
+
+  /* ---- Legacy aliases ---- */
+  --color-primary:        var(--ember);
+  --color-primary-light:  var(--ember-soft);
+  --color-primary-dark:   var(--ember-deep);
+  --color-primary-glow:   rgba(196, 106, 58, 0.12);
+  --color-bg:             var(--ink-0);
+  --color-surface:        var(--ink-1);
+  --color-surface-2:      var(--ink-2);
+  --color-border:         var(--ash-line);
+  --color-border-active:  var(--ash-line-strong);
+  --color-text:           var(--bone);
+  --color-text-secondary: var(--ash-1);
+  --color-text-tertiary:  var(--ash-2);
+  --color-white:          #ffffff;
+
+  /* ---- Typography ---- */
+  --font-display: 'Fraunces', 'Times New Roman', Georgia, serif;
+  --font-sans:    'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-family:  var(--font-sans);
+
+  --text-display-xl: clamp(56px, 8.4vw, 132px);
+  --text-display:    clamp(44px, 5.6vw, 88px);
+  --text-h1:         clamp(36px, 4.4vw, 64px);
+  --text-h2:         clamp(28px, 3.4vw, 48px);
+  --text-h3:         clamp(22px, 2.2vw, 30px);
+  --text-h4:         18px;
+  --text-body-lg:    18px;
+  --text-body:       16px;
+  --text-sm:         14px;
+  --text-xs:         12px;
+  --text-meta:       11px;
+
+  --fw-light:     300;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  /* ---- Spacing — 4px grid ---- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+  --space-40:  160px;
+  --space-48:  192px;
+
+  /* ---- Radii ---- */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows (light-appropriate) ---- */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg:  0 20px 48px rgba(0,0,0,0.12);
+
+  /* ---- Motion ---- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-quart:  cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast:    180ms;
+  --dur-base:    320ms;
+  --dur-slow:    520ms;
+  --dur-enter:   780ms;
+
+  /* ---- Layout ---- */
+  --container-max: 1320px;
+  --container-pad: 32px;
+  --nav-height:    72px;
+}

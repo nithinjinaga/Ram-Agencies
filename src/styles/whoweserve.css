@@ -1,0 +1,93 @@
+/* ==========================================================================
+   WHO WE SERVE — 3-column card grid
+   ========================================================================== */
+
+.wws-section {
+  position: relative;
+  padding: var(--space-16) 0 var(--space-16);
+  background: var(--ink-0);
+  border-top: 1px solid var(--ash-line);
+}
+
+/* ----- Header ----- */
+.wws-header {
+  margin-bottom: var(--space-10);
+}
+
+.wws-title {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-variation-settings: "opsz" 144;
+  font-size: var(--text-display);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+  max-width: 14ch;
+}
+
+.wws-title em {
+  font-style: italic;
+  font-weight: 320;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  color: var(--ember-soft);
+}
+
+/* ----- Grid ----- */
+.wws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* ----- Card — no will-change on base state; transform applied via JS on hover only ----- */
+.wws-card {
+  padding: var(--space-10) var(--space-10) var(--space-12);
+  border: 1px solid var(--ash-line);
+  background: var(--ink-0);
+  transition:
+    border-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out) var(--delay, 0ms);
+  cursor: default;
+}
+
+.wws-card:hover {
+  border-color: var(--ash-line-strong);
+}
+
+.wws-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 60;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+  margin-bottom: var(--space-5);
+}
+
+.wws-card-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ash-1);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .wws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .wws-section {
+    padding: var(--space-20) 0 var(--space-24);
+  }
+  .wws-grid {
+    grid-template-columns: 1fr;
+  }
+  .wws-card {
+    padding: var(--space-8) var(--space-6) var(--space-10);
+  }
+}

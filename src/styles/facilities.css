@@ -1,0 +1,263 @@
+/* ==========================================================================
+   FACILITIES — "Method": staircase chapter spread
+   ========================================================================== */
+
+.method-section {
+  position: relative;
+  padding: var(--space-16) 0 var(--space-16);
+  background: var(--ink-0);
+  border-top: 1px solid var(--ash-line);
+}
+
+.method-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: var(--space-16);
+  row-gap: var(--space-6);
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--ash-line);
+}
+
+.method-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ash-1);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.method-eyebrow .dot { color: var(--ember); }
+
+.method-title-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  justify-content: space-between;
+  padding-right: var(--space-48);
+}
+
+@keyframes plate-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.method-plate-wrap {
+  flex-shrink: 0;
+}
+
+.method-plate {
+  width: clamp(210px, 20vw, 290px);
+  height: clamp(210px, 20vw, 290px);
+  object-fit: contain;
+  animation: plate-spin 18s linear infinite;
+  will-change: transform;
+  display: block;
+}
+
+.method-title {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-variation-settings: "opsz" 144;
+  font-size: var(--text-display);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+  max-width: 13ch;
+}
+.method-title em {
+  font-style: italic;
+  font-weight: 320;
+  color: var(--ember-soft);
+}
+
+.method-deck {
+  grid-column: 2 / -1;
+  font-size: var(--text-body-lg);
+  color: var(--ash-1);
+  line-height: 1.6;
+  max-width: 50ch;
+  margin-top: var(--space-6);
+}
+
+.method-cta {
+  grid-column: 2 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: var(--space-8);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--bone);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ash-line-strong);
+  width: fit-content;
+  transition: color var(--dur-base) var(--ease-out),
+              border-color var(--dur-base) var(--ease-out),
+              gap var(--dur-base) var(--ease-out);
+}
+.method-cta svg {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.method-cta:hover {
+  color: var(--ember);
+  border-color: var(--ember);
+  gap: 22px;
+}
+.method-cta:hover svg { transform: translateX(4px); }
+
+/* ----- Staircase entries ----- */
+.method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.method-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-12) 0;
+  max-width: 920px;
+  width: 100%;
+  transition: transform var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
+  cursor: default;
+}
+
+.method-entry:hover {
+  transform: translateX(10px);
+}
+
+.method-entry:hover .method-entry-num {
+  color: var(--bone);
+}
+
+.method-entry--left { margin-right: auto; }
+.method-entry--right { margin-left: auto; }
+
+.method-entry::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ash-line);
+}
+
+.method-entry:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ash-line);
+}
+
+.method-entry-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.method-entry-num {
+  font-family: var(--font-display);
+  font-weight: 280;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--bone);
+}
+
+.method-entry-chapter {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ember);
+}
+
+.method-entry-body {
+  padding-top: var(--space-3);
+}
+
+.method-entry-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 320;
+  font-variation-settings: "opsz" 60, "SOFT" 100;
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--bone);
+  margin-bottom: var(--space-4);
+  max-width: 26ch;
+}
+
+.method-entry-text {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ash-1);
+  max-width: 56ch;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .method-header {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  .method-deck, .method-cta { grid-column: 1; }
+  .method-entry {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .method-section {
+    padding: var(--space-20) 0;
+  }
+  .method-header {
+    margin-bottom: var(--space-16);
+  }
+  /* Stack plate image below title on mobile — prevents overflow on narrow screens */
+  .method-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 0;
+    gap: var(--space-6);
+  }
+  .method-plate {
+    width: clamp(140px, 40vw, 200px);
+    height: clamp(140px, 40vw, 200px);
+  }
+  .method-entry {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
+  }
+  .method-entry-rail {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .method-entry-num {
+    font-size: 48px;
+  }
+  .method-entry-title {
+    font-size: 22px;
+  }
+}

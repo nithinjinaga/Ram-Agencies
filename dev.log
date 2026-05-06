@@ -1,0 +1,41 @@
+
+> iamram-landing@1.0.0 dev
+> vite
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m333[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m9:12:16 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css[22m
+[2m9:12:25 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css[22m
+[2m9:12:32 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css[22m
+[2m9:12:36 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css[22m
+[2m9:12:45 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/partners.css[22m
+[2m9:33:08 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Navbar.jsx[22m
+[2m9:33:28 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/responsive.css[22m
+[2m9:33:34 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/footer.css[22m
+[2m9:40:13 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css, /src/styles/tokens.css[22m
+[2m9:40:21 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/globals.css[22m
+[2m9:40:32 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/cta.css[22m
+[2m9:40:40 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/stats.css[22m
+[2m9:40:48 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/services.css[22m
+[2m9:46:56 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/partners.css[22m
+[2m9:47:06 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/navbar.css[22m
+[2m9:50:52 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/navbar.css[22m
+[2m9:51:05 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/footer.css[22m
+[2m9:51:16 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/facilities.css[22m
+[2m10:26:17 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/navbar.css[22m
+[2m10:26:31 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/footer.css[22m
+[2m10:26:44 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/services.css[22m
+[2m10:28:44 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles/facilities.css[22m
+[2m10:39:52 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Services.jsx[22m
+[2m10:40:23 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Stats.jsx[22m
+[2m10:40:38 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Facilities.jsx[22m
+[2m10:40:55 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/CTABanner.jsx[22m
+[2m10:45:27 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Services.jsx[22m
+[2m10:45:49 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Stats.jsx[22m
+[2m10:46:10 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Facilities.jsx[22m
+[2m10:47:25 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/CTABanner.jsx[22m
+[2m10:47:40 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Stats.jsx[22m
+[2m10:54:40 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/Navbar.jsx[22m

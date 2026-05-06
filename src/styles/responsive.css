@@ -1,0 +1,74 @@
+/* ==========================================================================
+   RESPONSIVE — Shared cross-component breakpoints
+   (Per-section responsive rules live in each component's CSS file.)
+   Breakpoints:
+   - Desktop:  > 1024px   (default)
+   - Tablet:   768–1024px
+   - Phone:    480–768px
+   - Small:    < 480px
+   ========================================================================== */
+
+/* ---- NAVBAR ---- */
+@media (max-width: 1024px) {
+  .nav-links-desktop { display: none !important; }
+  .hamburger-btn     { display: flex !important; }
+}
+
+@media (max-width: 768px) {
+  .navbar-logo-img  { height: 32px !important; }
+  .navbar-logo-text { font-size: 16px !important; }
+}
+
+/* ---- HERO ---- */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 500px !important;
+  }
+  .hero-headline {
+    font-size: clamp(32px, 8vw, 48px) !important;
+    max-width: 100% !important;
+    padding: 0 8px;
+  }
+}
+
+/* ---- CONTAINER ---- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px !important;
+  }
+}
+
+/* ---- SMALL PHONE (< 480px) ---- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px !important;
+  }
+
+  /* Services list: tighter index column */
+  .service-row {
+    grid-template-columns: 40px 1fr !important;
+    gap: var(--space-4) !important;
+  }
+
+  /* Stats figures: prevent overflow on very small screens */
+  .figure-value {
+    font-size: clamp(48px, 14vw, 72px) !important;
+  }
+
+  /* WhoWeServe cards: tighter padding */
+  .wws-card {
+    padding: var(--space-6) var(--space-5) var(--space-8) !important;
+  }
+
+  /* Hero headline smaller on very small screens */
+  .hero-headline {
+    font-size: clamp(28px, 9vw, 40px) !important;
+  }
+
+  /* Footer: stack brand and CTA button vertically */
+  .footer-wrapper .container > div:first-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+}
