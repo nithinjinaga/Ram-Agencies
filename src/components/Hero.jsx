@@ -1,15 +1,20 @@
-import { useRef, useState, useCallback } from 'react'
+import { useRef, useState, useCallback, useEffect } from 'react'
 import { useParallax } from '../hooks/useParallax'
 
 const VIDEO_SRC = '/hero-video.mp4'
 
+// Evaluated once — avoids repeated matchMedia calls on every render
+const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches
+
 export default function Hero() {
   const videoRef = useRef(null)
-  const [hovering, setHovering] = useState(false)
+  const [videoActive, setVideoActive] = useState(false)
   const bgRef = useParallax(0.35)
 
+  // Desktop: hover triggers video
   const handleMouseEnter = useCallback(() => {
-    setHovering(true)
+    if (isTouch) return
+    setVideoActive(true)
     const video = videoRef.current
     if (video) {
       video.currentTime = 0
@@ -18,9 +23,23 @@ export default function Hero() {
   }, [])
 
   const handleMouseLeave = useCallback(() => {
-    setHovering(false)
+    if (isTouch) return
+    setVideoActive(false)
     const video = videoRef.current
     if (video) video.pause()
+  }, [])
+
+  // Mobile: auto-play 1 second after page load
+  useEffect(() => {
+    if (!isTouch) return
+    const timer = setTimeout(() => {
+      const video = videoRef.current
+      if (video) {
+        video.play().catch(() => {})
+        setVideoActive(true)
+      }
+    }, 1000)
+    return () => clearTimeout(timer)
   }, [])
 
   return (
@@ -31,17 +50,19 @@ export default function Hero() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Parallax background image — served from /public for LCP preload to match */}
+      {/* Parallax background image */}
       <div
         ref={bgRef}
         style={{
           ...styles.mediaBg,
+          // On mobile: no parallax offset so video/image fills viewport correctly
+          ...(isTouch ? styles.mediaBgMobile : {}),
           backgroundImage: `url('/hero-bg.jpg')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
-          opacity: hovering ? 0 : 1,
-          willChange: 'transform',
+          opacity: videoActive ? 0 : 1,
+          willChange: isTouch ? 'auto' : 'transform',
         }}
         aria-hidden
       />
@@ -52,12 +73,14 @@ export default function Hero() {
         src={VIDEO_SRC}
         style={{
           ...styles.mediaBg,
+          // On mobile: full height, no offset — ensures full coverage in portrait
+          ...(isTouch ? styles.mediaBgMobile : {}),
           objectFit: 'cover',
-          opacity: hovering ? 1 : 0,
+          opacity: videoActive ? 1 : 0,
         }}
         muted
         playsInline
-        preload="none"
+        preload="metadata"
         loop
         aria-hidden
       />
@@ -88,6 +111,7 @@ const styles = {
     overflow: 'hidden',
     cursor: 'default',
   },
+  // Desktop: extra height + negative top offset for parallax scroll room
   mediaBg: {
     position: 'absolute',
     inset: 0,
@@ -97,6 +121,11 @@ const styles = {
     pointerEvents: 'none',
     zIndex: 0,
     transition: 'opacity 600ms cubic-bezier(0.16, 1, 0.3, 1)',
+  },
+  // Mobile: exact viewport fill — no parallax offset needed
+  mediaBgMobile: {
+    height: '100%',
+    top: '0',
   },
   overlay: {
     position: 'absolute',
