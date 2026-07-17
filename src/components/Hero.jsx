@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useParallax } from '../hooks/useParallax'
 
 const VIDEO_SRC = '/hero-video.mp4'
@@ -11,35 +11,10 @@ export default function Hero() {
   const [videoActive, setVideoActive] = useState(false)
   const bgRef = useParallax(0.35)
 
-  // Desktop: hover triggers video
-  const handleMouseEnter = useCallback(() => {
-    if (isTouch) return
-    setVideoActive(true)
-    const video = videoRef.current
-    if (video) {
-      video.currentTime = 0
-      video.play().catch(() => {})
-    }
-  }, [])
-
-  const handleMouseLeave = useCallback(() => {
-    if (isTouch) return
-    setVideoActive(false)
-    const video = videoRef.current
-    if (video) video.pause()
-  }, [])
-
-  // Mobile: auto-play 1 second after page load
+  // Autoplay on load. The `autoPlay` attribute handles most browsers;
+  // this is a belt-and-suspenders retry for any that ignore it initially.
   useEffect(() => {
-    if (!isTouch) return
-    const timer = setTimeout(() => {
-      const video = videoRef.current
-      if (video) {
-        video.play().catch(() => {})
-        setVideoActive(true)
-      }
-    }, 1000)
-    return () => clearTimeout(timer)
+    videoRef.current?.play().catch(() => {})
   }, [])
 
   return (
@@ -47,8 +22,6 @@ export default function Hero() {
       style={styles.section}
       id="hero"
       className="hero-section"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
     >
       {/* Parallax background image */}
       <div
@@ -71,6 +44,9 @@ export default function Hero() {
       <video
         ref={videoRef}
         src={VIDEO_SRC}
+        poster="/hero-bg.jpg"
+        onPlaying={() => setVideoActive(true)}
+        onPause={() => setVideoActive(false)}
         style={{
           ...styles.mediaBg,
           // On mobile: full height, no offset — ensures full coverage in portrait
@@ -78,9 +54,10 @@ export default function Hero() {
           objectFit: 'cover',
           opacity: videoActive ? 1 : 0,
         }}
+        autoPlay
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         loop
         aria-hidden
       />
